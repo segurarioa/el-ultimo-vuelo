@@ -1,0 +1,45 @@
+{
+  "rules": {
+    "salas": {
+      "$c": {
+        ".write": "auth != null && data.child('host').val() === auth.uid && !newData.exists()",
+        "host": {
+          ".read": "auth != null",
+          ".write": "auth != null && newData.val() === auth.uid && (!data.exists() || data.val() === auth.uid)",
+          ".validate": "$c.matches(/^[A-Z]{4}$/)"
+        },
+        "pub": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('salas/' + $c + '/host').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().length < 20000"
+        },
+        "motor": {
+          ".read": "auth != null && root.child('salas/' + $c + '/host').val() === auth.uid",
+          ".write": "auth != null && root.child('salas/' + $c + '/host').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().length < 50000"
+        },
+        "priv": {
+          ".write": "auth != null && root.child('salas/' + $c + '/host').val() === auth.uid",
+          "$u": {
+            ".read": "auth != null && auth.uid === $u",
+            ".validate": "newData.isString() && newData.val().length < 5000"
+          }
+        },
+        "jug": {
+          ".read": "auth != null && root.child('salas/' + $c + '/host').val() === auth.uid",
+          "$u": {
+            ".write": "auth != null && auth.uid === $u && root.child('salas/' + $c + '/host').exists()",
+            ".validate": "newData.isString() && newData.val().length < 200"
+          }
+        },
+        "act": {
+          ".read": "auth != null && root.child('salas/' + $c + '/host').val() === auth.uid",
+          "$u": {
+            ".write": "auth != null && auth.uid === $u && root.child('salas/' + $c + '/host').exists()",
+            ".validate": "newData.isString() && newData.val().length < 200"
+          }
+        }
+      }
+    }
+  }
+}

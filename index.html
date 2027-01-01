@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>El último vuelo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=League+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css">
+<style>
+.portada{position:relative;min-height:100%;background:#1c4154;display:flex;flex-direction:column;overflow:hidden}
+.portada .w{position:relative;z-index:1;width:100%;margin:0 auto;padding-top:26px}
+.cielo{display:block;width:100%;height:auto;margin-top:-58%;-webkit-mask:linear-gradient(transparent 12%,#000 34%);mask:linear-gradient(transparent 12%,#000 34%)}
+@media(min-width:640px){.portada{flex-direction:row-reverse;height:100%;min-height:600px}.cielo{width:52%;height:100%;object-fit:cover;object-position:50% 100%;margin:0;-webkit-mask:none;mask:none}.portada .w{flex:1;align-self:center;padding:24px 32px}}
+.barra{position:sticky;top:0;z-index:2;background:var(--hondo);padding:10px 0}
+.barra .w{display:flex;align-items:center;gap:10px}.barra h3{flex:1}.barra button{min-height:44px;padding:6px 12px}
+.guia{border-radius:6px;padding:14px 16px;margin:14px 0;font-weight:600;background:var(--hondo)}.guia.mia{background:var(--rojo);color:#fff}
+.exp{background:var(--papel);color:var(--tinta);border-radius:4px;padding:18px;margin-block:6px 18px;box-shadow:0 5px 0 #0c282f;overflow:hidden}
+.exp header{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.bando{display:block;width:calc(100% + 36px);height:150px;margin:-18px -18px 16px;object-fit:cover;object-position:50% 38%}
+.sello{font:400 27px/1 var(--rot);color:#23606b;border:3px solid;border-radius:4px;padding:5px 9px;flex:none;transform:rotate(-4deg)}.sello.e{color:#b52f1b}
+.habla{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;margin-top:14px;font-size:18px;line-height:1.35}.habla img{width:84px;height:84px;border-radius:4px;display:block}
+.pide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.pz{background:#cbd1bd;color:var(--tinta);padding:9px 4px 7px;font-weight:600;font-size:14px;line-height:1.2;display:grid;justify-items:center;gap:5px}.pz.ok{background:var(--tinta);color:#fff}.pz svg{width:38px;height:38px}
+.carta{background:var(--papel);color:var(--tinta);border-radius:8px;padding:0 16px 14px;margin-bottom:10px;overflow:hidden}
+.arte{display:block;width:calc(100% + 32px);margin:0 -16px 10px;aspect-ratio:2;object-fit:cover}.carta.no .arte{filter:grayscale(1);opacity:.5}
+.carta p{margin:4px 0 0;font-size:16px}.carta .fila{margin:10px 0 0}
+.centro{min-height:100%;display:grid;align-content:center;text-align:center;padding-block:18px}
+.dorso{position:relative;width:min(100%,300px,38vh);margin:12px auto 14px}.dorso img{display:block;width:100%;height:auto;border-radius:12px}.dorso img.ave{position:absolute;inset:50% auto auto 50%;width:44%;transform:translate(-50%,-50%);border-radius:50%}
+.dorsoT{font-size:clamp(44px,8vh,62px)}.barra .ave{width:44px;height:44px;border-radius:50%;flex:none}
+.final{position:relative;margin-inline:-18px}.final img{display:block;width:100%;height:auto;max-height:86vh;object-fit:cover;object-position:50% 100%}.final div{position:absolute;inset:0 0 auto;padding:34px 24px;text-align:center}
+.aviso{position:fixed;inset:auto 0 0;z-index:9;background:var(--rojo);color:#fff;padding:20px max(18px,calc(50vw - 300px)) 24px;text-align:center}.aviso h2{margin-bottom:8px}.aviso button{width:100%;background:#fff;color:#8f2413}.aviso button.b{background:none;color:#fff}.aviso b.n{font:400 64px/1 var(--rot);display:block}
+#dR{padding:0;height:100%;width:min(760px,100%)}#dR iframe{width:100%;height:calc(100% - 64px);border:0;display:block}#dR button{margin:8px 18px;width:calc(100% - 36px)}
+.elige{display:flex;align-items:center;gap:14px;text-align:left;padding:6px 12px}.elige img{width:48px;height:48px;border-radius:50%}
+</style></head><body>
+<p class="corte" id="corte" hidden>Sin conexión. Reintentando…</p>
+<main id="inicio" class="portada"><div class="w"><h1>El último vuelo</h1>
+<p>Una avioneta, una plaza y demasiados pasajeros. De 4 a 8 jugadores.</p>
+<div class="fila"><button id="unir">Unirme a una partida</button><a class="bt b" href="mesa.html">Dirigir la mesa desde este ordenador</a><div class="fila dos" style="margin:0"><a class="bt b" href="sinconexion.html">Sin conexión</a><button class="b verReglas">Reglas</button></div></div></div>
+<img class="cielo" src="img/portada.webp" width="756" height="1344" alt="Seis personas con maletas miran una avioneta con un solo asiento, bajo la luna llena"></main>
+<main id="entrar" class="w" hidden style="padding-top:28px"><h2>Unirme a una partida</h2><form id="f">
+<label for="cod">Código que aparece en la mesa</label><input id="cod" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="BKTR">
+<label for="nom">Tu nombre</label><input id="nom" maxlength="16" autocomplete="given-name">
+<p class="err" id="err" role="alert"></p><div class="fila dos"><button type="button" class="b" id="volver">Volver</button><button id="ok">Entrar</button></div></form></main>
+<main id="juego" hidden></main>
+<div id="aviso"></div>
+<dialog id="dR"><button data-cerrar>Cerrar</button></dialog><dialog id="dA"></dialog>
+<script>if(!location.search.includes("demo"))document.write(["app","auth","database"].map(x=>`<script src="lib/firebase-${x}-compat.js"><\/script>`).join(""))</script><script src="config.js"></script><script src="motor.js"></script><script src="red.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search);
+let sala=null,pub=null,priv=null,quita=[],tapado=true,marcas={},espera=0,dice='',vib=0;
+const ver=id=>{for(const i of['inicio','entrar','juego'])$(i).hidden=i!=id};
+const quien=s=>`${AV[s]} (${esc(pub.nom[s]||'')})`;
+const base=()=>`salas/${sala}/`;
+function reglas(){if(!$('dR').querySelector('iframe')){const f=document.createElement('iframe');f.src='reglas.html';f.title='Historia y reglas';$('dR').append(f)}$('dR').showModal()}
+let listo=null;const red=()=>listo||=Red.abre().catch(e=>{listo=null;throw e});
+async function entra(c,n){
+ await red();if(!await Red.saca(`salas/${c}/host`))throw Error('sala');
+ sala=c;guardado('sala',{c,n});quita.forEach(f=>f());pub=priv=null;tapado=true;
+ const yo={n,on:true,t:guardado('t-'+c)||Red.ahora()};guardado('t-'+c,yo.t);
+ Red.conexion(on=>{$('corte').hidden=on;if(on&&sala==c){Red.alCaer(`salas/${c}/jug/${Red.uid}`,{...yo,on:false});Red.pon(`salas/${c}/jug/${Red.uid}`,yo)}});
+ quita=[Red.oye(base()+'pub',v=>{if(v?.id!==pub?.id&&v?.id)tapado=true;clearTimeout(espera);espera=0;dice='';pub=v;pinta()}),Red.oye(base()+'priv/'+Red.uid,v=>{priv=v;pinta()})];
+ ver('juego');pinta();navigator.wakeLock?.request?.('screen').catch(()=>{})}
+function sal(){quita.forEach(f=>f());quita=[];if(sala)Red.pon(`${base()}jug/${Red.uid}`,null);sala=null;guardado('sala',null);$('aviso').innerHTML='';ver('inicio')}
+function manda(a){if(espera)return;if(!['tirar','niebla'].includes(a.t))scrollTo(0,0);espera=setTimeout(()=>{espera=0;dice='La mesa no responde. Comprueba que el ordenador sigue abierto y vuelve a intentarlo.';pinta()},5000);const id=espera;
+ Red.pon(`${base()}act/${Red.uid}`,{...a,v:pub.v}).catch(()=>{clearTimeout(id);espera=0;dice='No se ha podido enviar. Inténtalo otra vez.';pinta()});pinta()}
+// Las fichas marcadas solo viven en este móvil. Se borran cuando alguien vuela o si falla tu pago.
+function ok(){const k=[pub.id,pub.vuelos.length,pub.carta?.impago===priv.s?pub.v:0];if(marcas.id!==k[0]||marcas.n!==k[1]||(k[2]&&marcas.i!==k[2])){marcas=guardado('marcas')||{};if(marcas.id!==k[0]||marcas.n!==k[1]||(k[2]&&marcas.i!==k[2]))marcas={id:k[0],n:k[1],i:k[2]||marcas.i,ok:[]}}return marcas.ok}
+function pinta(){
+ const J=$('juego');$('aviso').innerHTML='';if(!sala)return;
+ const msg=(t,x,b='')=>J.innerHTML=`<div class="w centro"><h1>${t}</h1><p style="margin:14px 0">${x}</p>${b}<div class="fila"><button class="b" data-a="sal">Salir de la partida</button></div></div>`;
+ if(!pub)return msg('Un momento','Buscando la mesa…');
+ if(pub.fase=='sala'){const n=guardado('sala')?.n;return msg('Estás dentro',`${esc(n||'')}, ya apareces en la mesa. Cuando estéis todos, la partida empieza desde el ordenador.`)}
+ if(!priv||priv.id!==pub.id)return msg('Partida en marcha','Pide a quien esté junto al ordenador que te devuelva tu sitio.');
+ const s=priv.s,ha=pub.vuelos.includes(s),mio=pub.turno===s,p=pub.paso,ju=mio&&p=='juego';
+ if(pub.fase=='fin'){J.innerHTML=`<div class="w" style="padding-bottom:40px"><div class="final"><img src="img/final-${pub.fin}.webp" width="756" height="1344" alt=""><div><h1>${pub.fin=='a'?'Ganan los aliados':'Ganan los espías'}</h1></div></div><p style="margin-top:18px;font-size:19px">Eras ${priv.rol?'espía':'aliado'}: ${(pub.fin=='e')==!!priv.rol?'has ganado':'has perdido'}.</p><div class="fila"><button class="b" data-a="sal">Salir de la partida</button></div></div>`;return}
+ aviso(s);
+ if(mio&&p=='inicio'&&vib!==pub.v){vib=pub.v;navigator.vibrate?.(200)}
+ if(tapado){J.innerHTML=`<div class="w centro"><p style="margin:0">${mio&&p=='inicio'?'<b>Es tu turno</b>':'Tu nombre en clave'}</p><h1 class="dorsoT">${AV[s]}</h1><div class="dorso"><img src="img/reverso.webp" width="640" height="960" alt=""><img class="ave" src="img/ave${s}.webp" alt=""></div><p style="margin:0 0 4px"><b class="sitio">Sitio ${s+1}</b></p><p>Que nadie más mire la pantalla.</p><div class="fila" style="margin:0"><button data-a="abre">Soy yo</button></div></div>`;return}
+ const m=priv.mano,sobra=m.length>3,of=priv.of,k=ok(),lleno=of.p.every((_,i)=>k.includes(i)),bz=!!espera;
+ let g=p=='preparar'?'Saca 3 fichas del saco. Lee tu oferta y no la enseñes.':p=='vuelo'?(ha?'Vuelo completado.':'Guarda hasta 3 fichas, las que elijas, y devuelve el resto al saco. Vuelve a marcar las que te sirvan.'):p=='inicio'?(mio?'Es tu turno.':`Turno de ${quien(pub.turno)}.`):p=='juego'?(mio?(ha?'Has robado una carta. Puedes jugarla sobre quienes siguen en la granja.':'Saca una ficha del saco. Si pasas de ocho, devuelve la que quieras.'):`Juega ${quien(pub.turno)}.`):p=='trueque'?(mio?`Esperando la respuesta de ${quien(pub.carta.q)}.`:`${quien(pub.turno)} propone un trueque a ${quien(pub.carta.q)}.`):p=='anuncio'?(mio?'Has aceptado la oferta. Espera por si hay niebla.':`${quien(pub.turno)} quiere volar.`):p=='pago'?(mio?'Pon el pago en la mesa para que lo comprueben.':`Comprobad el pago de ${quien(pub.turno)}.`):'';
+ if(pub.carta?.impago===s&&p=='inicio')g='El piloto no ha despegado. Devuelve todas tus fichas al saco. '+g;
+ if(ju&&sobra)g+=' Tienes más de tres cartas: juega o descarta una.';
+ const cartas=m.map((c,i)=>{const no=ha&&SOLO.includes(c),n=c=='niebla';return`<article class="carta ${no?'no':''}"><img class="arte" src="img/${c}.webp" alt=""><h3>${C[c][0]}</h3><p>${no?'No sirve desde Londres: ya no tienes fichas.':desdeLondres(c,ha)}</p><div class="fila dos">${no?'<span></span>':n?'<span style="align-self:center;font-size:14px">Te avisaremos cuando puedas jugarla</span>':`<button data-a="jugar" data-i="${i}" ${ju&&!pub.jugada&&!bz?'':'disabled'}>Jugar</button>`}<button class="b" data-a="tirar" data-i="${i}" ${ju&&!bz?'':'disabled'}>Descartar</button></div></article>`}).join('');
+ J.innerHTML=`<div class="barra"><div class="w"><img class="ave" src="img/ave${s}.webp" alt=""><h3>${AV[s]}</h3><button class="b verReglas">Reglas</button><button class="b" data-a="tapa">Tapar</button></div></div><div class="w" style="padding-bottom:60px">
+ ${dice?`<p class="guia mia" role="alert">${dice}</p>`:''}<p class="guia ${mio?'mia':''}" role="status">${g}</p>
+ ${mio&&p=='inicio'?`<div class="fila"><button data-a="turno" ${bz?'disabled':''} style="background:var(--luna);color:var(--tinta)">Empezar mi turno</button></div>`:''}
+ <section class="exp"><img class="bando" src="img/bando-${priv.rol?'e':'a'}.webp" alt=""><header><h2>${ha?'Estás en Londres':'Oferta del piloto'}</h2><span class="sello ${priv.rol?'e':''}">${priv.rol?'Espía':'Aliado'}</span></header>
+ ${priv.rol?`<p style="margin-top:12px"><b>${priv.comp.length?(priv.comp.length>1?'Tus compañeros: ':'Tu compañero: ')+priv.comp.map(quien).join(', '):'Trabajas solo'}.</b></p>`:''}
+ ${ha?'<p style="margin:12px 0 0">Tu bando ya es público. En tu turno robas una carta y puedes jugarla.</p>':`<div class="habla"><img src="img/piloto.webp" alt="El piloto"><span>${of.t}</span></div><div class="pide">${of.p.map((t,i)=>`<button class="pz ${k.includes(i)?'ok':''}" aria-pressed="${k.includes(i)}" data-a="marca" data-i="${i}">${ico(t)}${T[t][0]}<br>${k.includes(i)?'la tengo':T[t][1]}</button>`).join('')}</div><p style="font-size:15px;margin:0">Toca cada ficha cuando la tengas en la mano. No enseñes nunca esta pantalla.</p>`}</section>
+ ${ju?`<div class="fila">${ha?'':`<button data-a="volar" ${lleno&&!sobra&&!bz?'':'disabled'}>Aceptar la oferta y volar</button>`}<button class="b" data-a="acaba" ${sobra||bz?'disabled':''}>Terminar turno</button></div>`:''}
+ <h2 style="margin:8px 0 12px">Tus cartas</h2>${cartas||'<p>Todavía no tienes ninguna.</p>'}</div>`;
+}
+function aviso(s){const A=$('aviso');
+ if(pub.paso=='anuncio'&&pub.turno!==s)A.innerHTML=`<div class="aviso" role="alert"><h2>${quien(pub.turno)} quiere volar</h2><b class="n" id="cu"></b><p id="nn">¿Tienes Niebla?</p><button data-a="niebla">Jugar Niebla</button></div>`;
+ else if(pub.paso=='trueque'&&pub.carta.q===s)A.innerHTML=`<div class="aviso" role="alert"><h2>${quien(pub.turno)} te propone un trueque</h2><p>Una ficha por otra. Cada uno elige la que da.</p><div class="fila dos" style="margin:0"><button class="b" data-a="no">Rechazar</button><button data-a="si">Aceptar</button></div></div>`;
+ cuenta()}
+function cuenta(){const e=$('cu');if(e)e.textContent=Math.max(0,Math.ceil((pub.hasta-Red.ahora())/1000))}setInterval(cuenta,250);
+const elige=(t,h)=>{$('dA').innerHTML=`<h2>${t}</h2><div class="fila">${h}<button class="b" data-cerrar>Cancelar</button></div>`;$('dA').showModal()};
+const A={abre(){tapado=false;pinta();scrollTo(0,0)},tapa(){tapado=true;pinta();scrollTo(0,0)},sal(){sal()},
+ turno(){manda({t:'turno'})},acaba(){manda({t:'acaba'})},tirar(i){manda({t:'tirar',i})},
+ marca(i){const o=ok(),x=o.indexOf(i);x<0?o.push(i):o.splice(x,1);guardado('marcas',marcas);pinta()},
+ jugar(i){const c=priv.mano[i],l=pub.vuelos.includes(priv.s);if(!eligeA(c,l))return elige(`Jugar ${C[c][0]}`,`<p>${desdeLondres(c,l)}</p><button data-a="va" data-i="${i}">Jugar la carta</button>`);
+  elige(`${C[c][0]}: elige a quién`,pub.nom.map((_,q)=>q===priv.s||pub.vuelos.includes(q)?'':`<button data-a="va" data-i="${i}" data-q="${q}" class="elige"><img src="img/ave${q}.webp" alt="">${quien(q)}</button>`).join(''))},
+ va(i,q){$('dA').close();manda({t:'jugar',i,...(q===undefined?{}:{q})})},
+ volar(){elige('Dilo en voz alta',`<p>«Acepto la oferta del piloto». Si nadie juega Niebla, tu bando será público y la mesa comprobará el pago. Si falta algo, pierdes todas tus fichas.</p><button data-a="vuela">Acepto la oferta</button>`)},
+ vuela(){$('dA').close();manda({t:'volar'})},si(){manda({t:'responde',si:1})},no(){manda({t:'responde',si:0})},
+ niebla(){if(priv.mano.includes('niebla'))manda({t:'niebla'});else $('nn').textContent='No tienes ninguna Niebla.'}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('cerrar'in b.dataset)return b.closest('dialog').close();if(b.classList.contains('verReglas'))return reglas();const n=x=>x===undefined?undefined:+x;if(b.dataset.a)A[b.dataset.a](n(b.dataset.i),n(b.dataset.q))});
+$('unir').onclick=()=>ver('entrar');$('volver').onclick=()=>ver('inicio');
+$('f').onsubmit=async e=>{e.preventDefault();const c=$('cod').value.toUpperCase().replace(/[^A-Z]/g,''),n=$('nom').value.trim();if(c.length!=4||!n){$('err').textContent='Escribe el código de cuatro letras y tu nombre.';return}
+ $('ok').disabled=true;$('err').textContent='';try{await entra(c,n)}catch(x){$('err').textContent=x.message=='sala'?'No hay ninguna mesa con ese código.':x.message=='config'?'Esta web todavía no está conectada a Firebase. Sigue los pasos del archivo LEEME.':'No se ha podido conectar. Revisa la conexión.'}$('ok').disabled=false};
+const g0=Q.get('sala');if(g0){$('cod').value=g0;ver('entrar')}
+if(DEMO){red().then(async()=>{let c;while(!(c=parent.BUS.sala()))await new Promise(r=>setTimeout(r,200));entra(c,Q.get('nombre'))})}
+else{const g=guardado('sala');if(g){$('nom').value=g.n;if(!g0||g0==g.c)entra(g.c,g.n).catch(()=>{$('cod').value=g0||g.c;ver('entrar')})}}
+}
+</script></body></html>

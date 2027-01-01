@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Mesa del último vuelo</title>
+<meta name="claude:search" content="Demostración de la versión conectada de El último vuelo, un juego de mesa de aliados y espías en 1943. En una sola pantalla se ven el ordenador que dirige la partida y los móviles de cinco a ocho jugadores, sincronizados. Sirve para probar turnos, cartas, niebla y vuelos sin instalar nada.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=League+Gothic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css">
+<style>
+body{background:#0c282f;padding:18px max(16px,calc(50vw - 620px)) 40px}
+.t{display:flex;gap:14px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}.t h1{font-size:44px}.t p{margin:4px 0 0;max-width:46em}.t label{margin:0 0 4px}.t select{width:150px}
+#port{position:relative;overflow:hidden;border-radius:10px;border:8px solid #061a1f;aspect-ratio:16/9}#port iframe{border:0;width:1280px;height:720px;transform-origin:0 0;display:block}
+#mov{display:flex;gap:14px;overflow-x:auto;padding:18px 0;scroll-snap-type:x proximity}#mov iframe{flex:none;width:330px;height:640px;border:8px solid #061a1f;border-radius:26px;scroll-snap-align:start}
+</style></head><body>
+<div class="t"><div><h1>La mesa y los móviles, en una pantalla</h1><p>Arriba, el ordenador que dirige. Abajo, un móvil por jugador: desliza para verlos todos. Es una demostración sin internet; al recargar, empieza de cero.</p></div><div><label for="n">Jugadores</label><select id="n"><option>4<option selected>5<option>6<option>7<option>8</select></div></div>
+<div id="port"></div><div id="mov"></div>
+<script>
+{
+const N=['Ana','Bruno','Carla','Diego','Elena','Fran','Gema','Hugo'],$=i=>document.getElementById(i);
+function monta(){const o=[];
+ window.BUS={d:{},pon(p,v){if(v==null){for(const k in this.d)if(k==p||k.startsWith(p+'/'))delete this.d[k]}else this.d[p]=v;o.forEach(x=>{if(x.q(p))setTimeout(()=>{if(o.includes(x))try{x.f()}catch(e){console.error(e)}})})},oye(q,f){const x={q,f};o.push(x);setTimeout(f);return()=>{const i=o.indexOf(x);if(i>=0)o.splice(i,1)}},sala(){for(const k in this.d)if(k.endsWith('/host'))return k.split('/')[1]}};
+ try{for(const k of Object.keys(localStorage))if(k.startsWith('uv-mesa-')||/^uv-p\d-/.test(k))localStorage.removeItem(k)}catch{}
+ $('port').innerHTML='<iframe src="mesa.html?demo&u=mesa" title="Ordenador de la mesa" allow="fullscreen"></iframe>';
+ $('mov').innerHTML=N.slice(0,+$('n').value).map((x,i)=>`<iframe src="index.html?demo&u=p${i}&nombre=${x}" title="Móvil de ${x}"></iframe>`).join('');talla()}
+const talla=()=>{const f=$('port').firstElementChild;if(f)f.style.transform=`scale(${$('port').clientWidth/1280})`};
+const ro=new ResizeObserver(talla);ro.observe($('port'));$('n').onchange=monta;monta();
+}
+</script></body></html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>El último vuelo</title>
+<meta name="claude:search" content="Juego de mesa de roles ocultos ambientado en la Francia ocupada de 1943. Cada jugador usa su móvil para ver en secreto su bando, la oferta del piloto y sus cartas, y juega con fichas físicas en un saco. Ilustraciones de cartel de los años 40, con luna, avioneta y tonos azul petróleo. También llamado app de deducción social, aliados y espías.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=League+Gothic&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#174650;--hondo:#0f323a;--luna:#eef0dc;--papel:#e3e6d6;--tinta:#13292e;--rojo:#d8412a;--suave:#a9c5c4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--noche);color:var(--luna);font:17px/1.5 Cabin,"Gill Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"League Gothic",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(52px,15vw,76px)}h2{font-size:36px}h3{font-size:26px}p{margin:0 0 12px}
+button,input,select{font:inherit}
+button{min-height:48px;padding:10px 18px;border:0;border-radius:6px;background:var(--rojo);color:#fff;font-weight:700;cursor:pointer}
+button.b{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.w{max-width:620px;margin:auto;padding:0 18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.portada{position:relative;min-height:100%;background:#1c4154;display:flex;flex-direction:column;overflow:hidden}
+.portada .w{order:0;position:relative;z-index:1;width:100%;margin:0 auto;padding-top:26px}
+.cielo{order:1;display:block;width:100%;height:auto;margin-top:-58%;-webkit-mask:linear-gradient(transparent 12%,#000 34%);mask:linear-gradient(transparent 12%,#000 34%)}
+@media(min-width:640px){.portada{flex-direction:row;height:100%;min-height:600px}.cielo{order:0;width:52%;height:100%;object-fit:cover;object-position:50% 100%;margin:0;-webkit-mask:none;mask:none}.portada .w{flex:1;align-self:center;padding:24px 32px}}
+.fila{display:grid;gap:10px;margin:16px 0}.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;min-height:50px;padding:8px 12px;border:0;border-radius:6px;background:var(--papel);color:var(--tinta);font-size:18px}
+.err{color:#ffc2b5;font-weight:600;min-height:1.5em}
+</style>
+<main id="inicio" class="portada">
+<img class="cielo" src="img/portada.webp" width="756" height="1344" alt="Seis personas con maletas miran una avioneta con un solo asiento, bajo la luna llena. En el suelo, dos de sus sombras se dan la mano.">
+<div class="w"><h1>El último vuelo</h1>
+<p>Una avioneta, una plaza y demasiados pasajeros. De 4 a 8 jugadores, un saco y fichas de seis colores.</p>
+<div class="fila"><button id="seguir" hidden>Continuar la partida</button><button id="nueva">Crear partida</button><button id="unir" class="b">Unirse con un código</button><button class="b verReglas">Historia y reglas</button></div></div>
+</main>
+
+<main id="ajustes" class="w" hidden style="padding-top:28px;padding-bottom:40px">
+<h2 id="aT">Crear partida</h2>
+<div id="crear"><label for="n">Jugadores</label><select id="n"><option>4<option>5<option selected>6<option>7<option>8</select>
+<label for="modo">Móviles</label><select id="modo"><option value="v">Cada uno con el suyo</option><option value="u">Uno solo, que se va pasando</option></select></div>
+<div id="cod"><label for="codigo">Código de la partida</label><input id="codigo" autocomplete="off" autocapitalize="characters" placeholder="LUNA-482-6"></div>
+<div id="sitio"><label for="asiento">Tu sitio en la mesa</label><select id="asiento"></select><p style="margin-top:8px;color:var(--suave)">Numeraos en el sentido de las agujas del reloj. Cada sitio, un solo jugador.</p></div>
+<p class="err" id="err" role="alert"></p>
+<div class="fila dos"><button class="b" id="volver">Volver</button><button id="empezar">Empezar</button></div>
+</main>
+
+<style>
+.barra{position:sticky;top:0;z-index:2;background:var(--hondo);padding:10px 0}
+.barra .w{display:flex;align-items:center;gap:10px}.barra h3{flex:1}.barra button{min-height:44px;padding:6px 12px}
+.marca{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-block:14px}
+.marca b{font:400 34px/1 "League Gothic",Impact,sans-serif;display:block}
+.pista{display:flex;gap:6px;margin-top:6px}.pista i{flex:1;height:10px;border-radius:5px;box-shadow:inset 0 0 0 2px var(--suave)}.pista i.x{background:var(--luna);box-shadow:none}.pista.e i.x{background:var(--rojo)}
+.exp{background:var(--papel);color:var(--tinta);border-radius:4px;padding:18px;margin-block:6px 18px;box-shadow:0 5px 0 #0c282f}
+.exp header{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.sello{font:400 27px/1 "League Gothic",Impact,sans-serif;color:#23606b;border:3px solid;border-radius:4px;padding:5px 9px;flex:none;transform:rotate(-4deg)}.sello.e{color:#b52f1b}
+.exp{overflow:hidden}.bando{display:block;width:calc(100% + 36px);height:150px;margin:-18px -18px 16px;object-fit:cover;object-position:50% 38%}
+.habla{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;margin-top:14px;font-size:18px;line-height:1.35}.habla img{width:84px;height:84px;border-radius:4px;display:block}
+.pago{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.pago span{display:grid;justify-items:center;font-size:13px;font-weight:600;gap:3px}.pago svg{width:36px;height:36px}
+.pide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.pz{background:#cbd1bd;color:var(--tinta);padding:9px 4px 7px;font-weight:600;font-size:14px;line-height:1.2;display:grid;justify-items:center;gap:5px}.pz.ok{background:var(--tinta);color:#fff}
+.pz svg{width:38px;height:38px}
+.carta{background:var(--papel);color:var(--tinta);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin-bottom:10px}
+.carta{overflow:hidden}.arte{display:block;grid-column:1/-1;width:calc(100% + 32px);margin:-14px -16px 8px;aspect-ratio:2;object-fit:cover}.carta.no .arte{filter:grayscale(1);opacity:.5}
+.carta p{margin:0;grid-column:1/-1;font-size:16px}.carta .fila{grid-column:1/-1;margin:8px 0 0}.carta small{font-size:14px;align-self:center}
+.aviso{background:var(--rojo);color:#fff;border-radius:6px;padding:14px 16px;margin-bottom:14px;font-weight:600}.aviso.t{background:var(--hondo)}
+#juego .w{padding-bottom:0}.fin{padding-bottom:50px!important}
+.centro{min-height:100%;display:grid;align-content:center;text-align:center;padding-block:40px}
+.pin{font:400 84px/1 "League Gothic",Impact,sans-serif;letter-spacing:.08em}
+.dorso{position:relative;width:min(100%,300px,38vh);margin:12px auto 14px}.dorso img{display:block;width:100%;height:auto;border-radius:12px}.dorso img.ave{position:absolute;inset:50% auto auto 50%;width:44%;transform:translate(-50%,-50%);border-radius:50%}
+.dorsoT{font-size:clamp(44px,8vh,62px)}.barra .ave{width:44px;height:44px;border-radius:50%;flex:none}
+.final{position:relative;margin-inline:-18px}.final img{display:block;width:100%;height:auto;max-height:86vh;object-fit:cover;object-position:50% 100%}.final div{position:absolute;inset:0 0 auto;padding:34px 24px;text-align:center}
+.lista{list-style:none;padding:0;margin:16px 0;text-align:left}.lista li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #4a8184}
+</style>
+<main id="juego" hidden></main>
+
+<style>
+dialog{width:min(620px,100%);max-width:100%;max-height:100%;border:0;padding:22px 18px 30px;background:var(--papel);color:var(--tinta)}dialog::backdrop{background:#0c282fdd}
+dialog button.b{color:var(--tinta)}dialog input{background:#fff}#dR{height:100%}#dR h2{margin:26px 0 10px}#dR .x{position:sticky;top:0;float:right}
+dialog dl{margin:0}.mz{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;margin-bottom:14px;align-items:start}.mz img{width:112px;aspect-ratio:1.2;object-fit:cover;border-radius:4px}.mz dd{margin:0!important;line-height:1.35}dialog dt{font-weight:700}dialog dd{margin:0 0 10px}
+.tok{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tok div{display:flex;gap:10px;align-items:center;line-height:1.2}.tok svg{width:38px;flex:none}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{text-align:left;padding:8px 4px;border-bottom:1px solid #a7b09c}
+.pasos{list-style:none;margin:0;padding:0}.pasos li{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 14px;align-items:center;padding-bottom:18px;font-size:16px;line-height:1.3}.pasos li:last-child{padding-bottom:0}
+.pasos li:not(:last-child)::before{content:"";position:absolute;left:25px;top:50%;bottom:-50%;width:2px;background:var(--tinta)}
+.pasos svg{position:relative;width:52px;height:52px;display:block}.pasos b{display:block;font:400 23px/1.1 "League Gothic",Impact,sans-serif;margin-bottom:2px}
+@media (min-width:600px){.pasos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.pasos li{display:block;padding:0;text-align:center;font-size:15px}.pasos svg{margin:0 auto 8px}.pasos li:not(:last-child)::before{left:calc(50% + 26px);right:calc(-50% + 18px);top:25px;bottom:auto;width:auto;height:2px}}
+#dR p.cita{font-size:20px;font-weight:600;line-height:1.35}
+</style>
+<dialog id="dR"><button class="x" data-cerrar>Cerrar</button>
+<h2 style="margin-top:0">El último vuelo</h2>
+<p class=cita>Francia ocupada, 1943. La red ha caído. Los que han conseguido escapar se esconden en una granja sin luz, a media hora a pie de un prado lo bastante llano para que aterrice una avioneta.</p>
+<p>El piloto es contrabandista y solo vuela con luna llena. No pregunta nombres ni banderas. Su aparato tiene una única plaza libre, así que cada luna se salva una persona. Las demás esperan.</p>
+<p>A cada uno os ha hecho una oferta distinta, en secreto y al oído. Quiere cinco suministros concretos, a elegir entre combustible, tabaco, medicinas, comida, dinero y joyas. Podéis contar lo que os ha pedido, o inventarlo. Lo que nunca podéis hacer es enseñar la oferta, o el piloto la retirará, dejándoos sin posibilidad de llegar a casa.</p>
+<p>Los aliados habéis memorizado cada uno un fragmento del mismo mensaje. Londres no os necesita a todos, pero sí a los suficientes para recomponerlo. El problema es que no sabéis quién es de los vuestros, porque en la granja también hay espías. Ellos se conocen entre sí. Quieren llegar a Londres haciéndose pasar por supervivientes y, si lo consiguen todos, Berlín tendrá oídos dentro de la inteligencia británica y la red estará perdida. Solo tienen una desventaja: el piloto se huele algo raro y les pide seis suministros en vez de cinco.</p>
+<p>Todos llegasteis con algo en los bolsillos: tres fichas sacadas del saco. En cada turno la red os hace llegar un suministro más, y nunca sabéis cuál, así que sacáis una ficha a ciegas. No podéis esconder más de ocho.</p>
+<p>Cada turno trae también una oportunidad: robáis una carta y podéis jugar una. Hay quien propone un trueque y quien prefiere el hurto. Hay quien da el cambiazo, quien prueba suerte en el mercado negro y quien recibe justo lo que pidió en un paracaídas. A veces algo se extravía, y casi nunca es casualidad. Guardad tres cartas como máximo.</p>
+<p>Cuando reunáis el precio, decidlo en voz alta: «Acepto la oferta del piloto». Si nadie tiene una carta de Niebla, pagáis, enseñáis quiénes sois y despegáis. Si la hay, conserváis vuestras cosas y esperáis al siguiente turno.</p>
+<p>Para los que se quedan, cada despegue es una mala noticia. Falta un mes para la próxima luna. La comida se pudre, el tabaco y los billetes se humedecen, las medicinas se gastan con los enfermos, el combustible se quema para no morir de frío y las joyas se malvenden. Solo se salva lo que cabe en una lata bien cerrada: tres suministros. El resto vuelve al saco.</p>
+<p>Quien ya ha volado no abandona la partida. Desde Londres ya no tiene fichas, pero cada turno roba una carta y puede usarla sobre los que siguen en la granja, para ayudar a los suyos o hundir a los otros.</p>
+<p>Hablad, prometed, acusad. Ninguna promesa obliga. Pero recordad que quien os pide un poco de tabaco con lágrimas en los ojos quizá solo necesite eso para ganar la guerra.</p>
+<p class=cita>El motor ya se oye. Hay una plaza.</p>
+<h2>Las seis fichas</h2><div class="tok" id="tok"></div><p style="margin-top:12px">Doce de cada color, 72 en total. Todas iguales al tacto.</p>
+<h2>Las siete cartas</h2><dl id="mazo"></dl>
+<h2>Según cuántos seáis</h2><table><thead><tr><th>Jugadores</th><th>Espías</th><th>Aliados que deben volar</th></tr></thead><tbody id="tab"></tbody></table>
+<h2>Tu turno, en breve</h2><ol class="pasos" role="list">
+<li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#13292e"/><path d="M13 8h14v24H13zM18 28h4" fill="none" stroke="#eef0dc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>Empieza</b>Pulsa «Empezar mi turno» y robas una carta.</div></li>
+<li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#13292e"/><path d="M15 9h10l-2 5q8 5 8 11 0 6-6 6H15q-6 0-6-6 0-6 8-11zM16 14h8" fill="none" stroke="#eef0dc" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="23" r="3.500" fill="#eef0dc"/></svg><div><b>Saca una ficha</b>Del saco y a ciegas. Máximo, ocho.</div></li>
+<li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.500" fill="#e3e6d6" stroke="#13292e" stroke-width="1.500" stroke-dasharray="4 3"/><path d="M17 11h12v18H17zM17 14l-6 2 4 14 2-.6" fill="none" stroke="#13292e" stroke-width="2" stroke-linejoin="round"/></svg><div><b>Juega una carta</b>Solo si quieres.</div></li>
+<li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.500" fill="#e3e6d6" stroke="#b52f1b" stroke-width="1.500" stroke-dasharray="4 3"/><path d="M20 8q2 0 2 4v4l10 6v3l-10-3v6l3 2v2l-5-1-5 1v-2l3-2v-6L8 25v-3l10-6v-4q0-4 2-4z" fill="#b52f1b"/></svg><div><b>Acepta la oferta</b>Solo si reúnes el precio del piloto. La mesa comprueba el pago: si falta algo, no vuelas y pierdes todas tus fichas.</div></li>
+<li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#13292e"/><path d="m12 21 6 6 11-13" fill="none" stroke="#eef0dc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>Termina</b>Con tres cartas en la mano como máximo.</div></li>
+</ol>
+</dialog>
+<style>
+#dG{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:18px;background:var(--hondo);color:var(--luna);overflow:auto}#dG[open]{display:grid;grid-auto-rows:max-content;align-content:center;justify-items:center}
+#dG>*{width:min(100%,460px)}#dG .quien{font-size:20px;font-weight:600;text-align:center;margin:0 0 12px}
+#dG article{background:var(--papel);color:var(--tinta);border-radius:14px;overflow:hidden;padding-bottom:18px;border:6px solid var(--papel)}#dG article img{display:block;width:100%;height:auto;aspect-ratio:1.25;max-height:max(120px,calc(100vh - 440px));object-fit:cover;border-radius:9px}
+#dG article h1{margin:16px 14px 8px;font-size:clamp(44px,13vw,64px)}#dG article p{margin:0 14px;font-size:19px;line-height:1.4}#dG button.b{color:inherit;padding-inline:8px}
+</style>
+<dialog id="dG"></dialog>
+<dialog id="dA"><div id="dAc"></div></dialog>
+<script>
+{
+const T=[['Combustible','roja','#c9412f','M13 9h11l4 5v18H12V10zM16 16l8 11M24 16l-8 11'],['Tabaco','marrón','#8a5630','M10 15h20v16H10zM14 15V8M20 15V6M26 15V9'],['Medicinas','blanca','#f7f7f0','M20 10v20M10 20h20'],['Comida','verde','#4f7f35','M9 23q0-11 11-11t11 11v5H9zM15 15l3 6M22 14l2 7'],['Dinero','azul','#2f73a8','M8 13h24v14H8zM20 17a3 3 0 1 0 .1 0'],['Joyas','morada','#7d50b0','M13 11h14l5 7-12 13L8 18zM8 18h24M20 31l-5-13 5-7 5 7z']];
+const ico=i=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="${T[i][2]}" stroke="#13292e" stroke-width="1.500"/><path d="${T[i][3]}" fill="none" stroke="${i==2?'#c9412f':'#fff'}" stroke-width="${i==2?6:2}" stroke-linejoin="round"/></svg>`;
+const C={
+trueque:['Trueque',7,'Cambia una ficha con otro jugador, si acepta. Cada uno elige la que da. Antes puedes preguntar a quién le interesa, pero solo puedes hacer una oferta y a un único jugador: si la rechaza, se acaba tu turno.'],
+hurto:['Hurto',7,'Roba una ficha al azar a otro jugador. No le das nada.'],
+cambiazo:['Cambiazo',7,'Roba una ficha al azar a otro jugador y dale una tuya, la que quieras.'],
+mercado:['Mercado negro',10,'Devuelve una ficha tuya al saco y saca otra al azar.','Desde Londres: elige a un jugador. Devuelve la ficha que él decida y saca otra al azar.'],
+paracaidas:['Paracaídas',5,'Devuelve una ficha tuya al saco y coge de él la que elijas.','Desde Londres: elige a un jugador. Devuelve una ficha y coge del saco la que él pida.'],
+extravio:['Extravío',5,'Elige a un jugador: devuelve al saco dos fichas al azar, o las que tenga si son menos.'],
+niebla:['Niebla',5,'Reacción: cuando alguien acepte la oferta del piloto, no despega. Podrá intentarlo en su próximo turno.']};
+const AV=['Golondrina','Halcón','Mirlo','Garza','Cuervo','Lechuza','Gorrión','Cigüeña'];
+const ESP={4:1,5:2,6:2,7:2,8:3},META={4:2,5:2,6:3,7:4,8:3};
+const SOLO=['trueque','hurto','cambiazo'];
+const FR=['Y no me cuentes tu vida.','Ni una cosa menos. Ya me juego bastante el cuello.','No acepto pagarés.','Si me lo traes, no te he visto nunca.','Es mi última palabra.','Haz las cuentas antes de venir a llorarme.','La plaza es estrecha; mi paciencia, más.','Cobro por adelantado.'];
+const UN=['una lata de combustible','un paquete de tabaco','una caja de medicinas','una ración de comida','un fajo de billetes','una joya'],DS=['dos latas de combustible','dos paquetes de tabaco','dos cajas de medicinas','dos raciones de comida','dos fajos de billetes','dos joyas'];
+function rng(s){let h=1779033703^s.length;for(const c of s){h=Math.imul(h^c.charCodeAt(0),3432918353);h=h<<13|h>>>19}return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function bar(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const limpia=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const valido=s=>/^[A-Z]{3,8}\d{3}[4-8]$/.test(s);
+const bonito=s=>s.replace(/^([A-Z]+)(\d{3})(\d)$/,'$1-$2-$3');
+function mesa(code){const n=+code.slice(-1),r=rng(code+'mesa'),rol=bar([...Array(n)].map((_,i)=>i<ESP[n]?1:0),r),pins=new Set();
+ while(pins.size<n)pins.add(String(1000+Math.floor(r()*9000)));
+ return{n,rol,pin:[...pins],oferta:rol.map(e=>{const a=bar([0,1,2,3,4,5],r).slice(0,3);return{p:[a[0],a[0],a[1],a[1],a[2],...(e?[a[2]]:[])],t:`«${DS[a[0]][0].toUpperCase()+DS[a[0]].slice(1)}, ${DS[a[1]]} y ${(e?DS:UN)[a[2]]}. ${FR[Math.floor(r()*FR.length)]}»`}})}}
+const MAZO=Object.entries(C).flatMap(([k,v])=>Array(v[1]).fill(k));
+// Todos roban en cada ronda, así que cada robo tiene una posición fija en el mazo común: los móviles coinciden sin conexión.
+function carta(code,seat,k){const i=k*+code.slice(-1)+seat;return bar(MAZO,rng(code+'mazo'+Math.floor(i/46)))[i%46]}
+const nuevoP=()=>({k:0,mano:[],ok:[],turno:false,jugada:false});
+const $=i=>document.getElementById(i),KEY='ultimo-vuelo-v1';
+let S=null,M=null,hist=[],tapado=true,aviso='',crear=true;
+const lee=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+const guarda=()=>{try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch{}};
+const haz=f=>{hist.push(JSON.stringify(S));if(hist.length>30)hist.shift();aviso='';f();guarda();pinta()};
+const yo=()=>S.P[S.yo],volo=s=>S.vuelos.includes(s);
+const cuenta=e=>S.vuelos.filter(s=>M.rol[s]==e).length;
+const gana=()=>cuenta(0)>=META[M.n]?'a':cuenta(1)>=ESP[M.n]?'e':null;
+const nom=s=>`${AV[s]} (sitio ${s+1})`;
+function ver(id){for(const i of['inicio','ajustes','juego'])$(i).hidden=i!=id;scrollTo(0,0)}
+function abre(h){$('dAc').innerHTML=h;if(!$('dA').open)$('dA').showModal()}
+function grande(c,q,l){$('dG').innerHTML=`<p class="quien">${AV[q]} juega</p><article><img src="img/${c}.webp" alt=""><h1>${C[c][0]}</h1><p>${l&&C[c][3]||C[c][2]}</p></article>${c=='trueque'?'<div class="fila dos"><button data-a="rechaza" class="b">Rechazado: fin del turno</button><button data-cerrar>Aceptado</button></div>':'<div class="fila"><button data-cerrar>Ya la han visto</button></div>'}`;$('dG').showModal();$('dG').scrollTop=0}
+function registra(s){S.vuelos.push(s);for(const i in S.P)if(!volo(+i))S.P[i].ok=[]}
+function pasa(){yo().turno=false;if(S.modo=='u'){S.yo=(S.yo+1)%M.n;tapado=true}}
+const PRE=[...AV.flatMap((_,i)=>['ave'+i,'sello'+i]),...Object.keys(C),'bando-a','bando-e','piloto','reverso','final-a','final-e'].map(k=>{const i=new Image();i.src=`img/${k}.webp`;return i});
+function entra(){M=mesa(S.code);tapado=true;aviso='';ver('juego');pinta()}
+function pinta(){
+ if(!S)return;const J=$('juego'),p=yo(),s=S.yo,g=gana();
+ if(g){J.innerHTML=`<div class="w" style="padding-bottom:40px"><div class="final"><img src="img/final-${g}.webp" width="756" height="1344" alt=""><div><h1>${g=='a'?'Ganan los aliados':'Ganan los espías'}</h1></div></div><p style="margin-top:18px;font-size:19px">${g=='a'?'Londres ha recompuesto el mensaje. La noche ha merecido la pena.':'Todos los espías duermen ya en Londres. Mañana empezarán a escribir informes.'}</p><ul class="lista">${M.rol.map((r,i)=>`<li><b>${nom(i)}</b><span>${r?'Espía':'Aliado'}${volo(i)?', voló':', en tierra'}</span></li>`).join('')}</ul>${S.modo=='v'&&S.vuelos.at(-1)==s?`<p>Código de tu vuelo, para los demás móviles: <b style="font-size:24px">${M.pin[s]}</b></p>`:''}<div class="fila"><button data-a="otra">Nueva partida</button><button class="b" data-a="deshacer">Deshacer</button></div></div>`;return}
+ if(tapado){J.innerHTML=`<div class="w centro" style="padding-block:18px"><p style="margin:0">${S.modo=='u'?'Pasa el móvil a':'Tu nombre en clave'}</p><h1 class="dorsoT">${AV[s]}</h1><div class="dorso"><img src="img/reverso.webp" width="640" height="960" alt=""><img class="ave" src="img/ave${s}.webp" alt=""></div><p style="margin:0 0 4px"><b class="sitio">Sitio ${s+1}</b></p><p>Que nadie más mire la pantalla.${S.modo=='v'?`<br>Código de la partida: <b style="white-space:nowrap">${bonito(S.code)}</b>`:''}</p><div class="fila dos" style="margin:0"><button class="b" data-a="salir">Salir</button><button data-a="mostrar">Soy yo</button></div></div>`;return}
+ const esp=M.rol[s],of=M.oferta[s],ha=volo(s),comp=M.rol.map((r,i)=>r&&i!=s?AV[i]+` (${i+1})`:0).filter(Boolean);
+ const pis=(k,m)=>`<div class="pista ${k?'e':''}">${[...Array(m)].map((_,i)=>`<i class="${i<cuenta(k)?'x':''}"></i>`).join('')}</div>`;
+ const sobra=p.mano.length>3;
+ const cartas=p.mano.map((c,i)=>{const d=C[c],no=ha&&SOLO.includes(c),nb=c=='niebla';
+  const jug=!no&&(nb?S.modo=='v':p.turno&&!p.jugada),tir=p.turno;
+  return `<article class="carta ${no?'no':''}"><img class="arte" src="img/${c}.webp" alt=""><h3>${d[0]}</h3>${nb?'<small>Reacción</small>':'<small></small>'}<p>${no?'No sirve desde Londres: ya no tienes fichas.':ha&&d[3]?d[3]:d[2]}</p><div class="fila dos">${no||(nb&&S.modo=='u')?'<span></span>':`<button data-a="jugar" data-i="${i}" ${jug?'':'disabled'}>Jugar</button>`}<button class="b" data-a="tirar" data-i="${i}" ${tir?'':'disabled'}>Descartar</button></div></article>`}).join('');
+ const listo=of.p.every((_,i)=>p.ok.includes(i));
+ J.innerHTML=`<div class="barra"><div class="w"><img class="ave" src="img/ave${s}.webp" alt=""><h3>${AV[s]}</h3><button class="b" data-a="reglas">Reglas</button><button class="b" data-a="tapar">Tapar</button></div></div>
+ <div class="w fin"><div class="marca"><div><b>${cuenta(0)} de ${META[M.n]}</b>aliados en Londres${pis(0,META[M.n])}</div><div><b>${cuenta(1)} de ${ESP[M.n]}</b>espías en Londres${pis(1,ESP[M.n])}</div></div>
+ ${aviso?`<div class="aviso" role="status">${aviso}</div>`:''}
+ <section class="exp"><img class="bando" src="img/bando-${esp?'e':'a'}.webp" alt=""><header><div><h2>${ha?'Estás en Londres':'Oferta del piloto'}</h2></div><span class="sello ${esp?'e':''}">${esp?'Espía':'Aliado'}</span></header>
+ ${esp?`<p style="margin-top:12px"><b>${comp.length?'Tus compañeros: '+comp.join(', '):'Trabajas solo'}.</b></p>`:''}
+ ${ha?`<p style="margin-top:12px">Tu bando ya es público. ${S.modo=='v'?'Código de vuelo, para los demás móviles:':''}</p>${S.modo=='v'?`<p class="pin">${M.pin[s]}</p>`:''}<p>En tu turno robas una carta y puedes jugarla sobre quienes siguen en la granja.</p>`:`<div class="habla"><img src="img/piloto.webp" alt="El piloto"><span>${of.t}</span></div><div class="pide">${of.p.map((t,i)=>`<button class="pz ${p.ok.includes(i)?'ok':''}" aria-pressed="${p.ok.includes(i)}" data-a="marca" data-i="${i}">${ico(t)}${T[t][0]}<br>${p.ok.includes(i)?'la tengo':T[t][1]}</button>`).join('')}</div><p style="font-size:15px;margin:0">Toca cada ficha cuando la tengas en la mano. No enseñes nunca esta pantalla.</p>`}</section>
+ ${p.turno?`<div class="aviso t">${ha?'Has robado una carta.':'Saca una ficha del saco. Si pasas de ocho, devuelve la que quieras.'}${sobra?' Tienes más de tres cartas: juega o descarta una.':''}</div>`:''}
+ <h2 style="margin:8px 0 12px">Tus cartas</h2>${cartas||'<p>Todavía no tienes ninguna.</p>'}
+ <div class="fila">${p.turno?`${ha?'':`<button data-a="volar" ${listo&&!sobra?'':'disabled'}>Aceptar la oferta y volar</button>`}<button class="${ha?'':'b'}" data-a="acaba" ${sobra?'disabled':''}>Terminar turno</button>`:`${p.k?'':'<p style="margin:0">Antes del primer turno, todos sacáis 3 fichas del saco. Empieza Golondrina.</p>'}<button data-a="turno">Empezar mi turno</button>`}
+ ${S.modo=='v'?'<button class="b" data-a="otroVuelo">Ha volado otro jugador</button>':''}<button class="b" data-a="deshacer" ${hist.length?'':'disabled'}>Deshacer</button></div></div>`;
+}
+const pago=s=>`<div class="pago">${M.oferta[s].p.map(t=>`<span>${ico(t)}${T[t][0]}</span>`).join('')}</div>`;
+const quedan='Pasa un mes hasta la próxima luna llena. Los que siguen en la granja guardan hasta 3 fichas, las que elijan, y devuelven el resto al saco.';
+const A={
+ mostrar(){tapado=false;pinta();scrollTo(0,0)},tapar(){tapado=true;pinta();scrollTo(0,0)},reglas(){$('dR').showModal()},
+ salir(){$('seguir').hidden=!lee();ver('inicio')},
+ otra(){S=null;hist=[];guarda();$('seguir').hidden=true;ajustes(true)},
+ deshacer(){if(!hist.length)return;const y=S.yo;S=JSON.parse(hist.pop());if(S.yo!=y)tapado=true;aviso='';guarda();pinta()},
+ marca(i){haz(()=>{const o=yo().ok,x=o.indexOf(i);x<0?o.push(i):o.splice(x,1)})},
+ turno(){haz(()=>{const p=yo();p.mano.push(carta(S.code,S.yo,p.k++));p.turno=true;p.jugada=false})},
+ jugar(i){const c=yo().mano[i],q=S.yo,l=volo(q);haz(()=>{const p=yo();p.mano.splice(i,1);if(c!='niebla')p.jugada=true;aviso=`Has jugado ${C[c][0]}. ${l&&C[c][3]||C[c][2]}`;tapado=true});grande(c,q,l);scrollTo(0,0)},
+ rechaza(){$('dG').close();haz(pasa);tapado=true;pinta();scrollTo(0,0)},
+ tirar(i){haz(()=>{yo().mano.splice(i,1)})},
+ acaba(){haz(pasa);scrollTo(0,0)},
+ volar(){const o=S.modo=='u';abre(`<h2>Anúncialo en voz alta</h2><p style="margin-top:12px">«Acepto la oferta del piloto». Espera unos segundos: cualquiera puede jugar <b>Niebla</b>.</p><div class="fila"><button data-a="despega">Nadie lo impide: despego</button>${o?`<label for="quien">¿Quién juega Niebla?</label><select id="quien">${M.rol.map((_,i)=>i==S.yo?'':`<option value="${i}">${nom(i)}</option>`).join('')}</select><p class="err" id="e2" style="color:#a32a17"></p>`:''}<button class="b" data-a="niebla">Hay niebla</button><button class="b" data-cerrar>Cancelar</button></div>`)},
+ niebla(){if(S.modo=='u'){const q=+$('quien').value,x=S.P[q].mano.indexOf('niebla');if(x<0){$('e2').textContent=`${AV[q]} no tiene Niebla.`;return}haz(()=>{S.P[q].mano.splice(x,1);pasa()});$('dA').close();grande('niebla',q,volo(q));return}haz(()=>{pasa();aviso='Niebla cerrada. Conservas tus fichas y puedes intentarlo en tu próximo turno.'});$('dA').close();scrollTo(0,0)},
+ despega(){const s=S.yo,e=M.rol[s];abre(`<img src="img/bando-${e?'e':'a'}.webp" alt="" style="display:block;width:calc(100% + 36px);margin:-22px -18px 18px;aspect-ratio:2.6;object-fit:cover"><h2>${AV[s]} es ${e?'espía':'aliado'}</h2><p style="margin-top:10px">Enseña esta pantalla y pon el pago en la mesa. El piloto pedía:</p>${pago(s)}<div class="fila"><button data-a="pagado">Está todo: despego</button><button class="b" data-a="impago">Falta alguna ficha</button></div>`)},
+ pagado(){const s=S.yo;$('dA').close();haz(()=>{registra(s);pasa();tapado=true});if(!gana())abre(`<img src="img/sello${s}.webp" alt="" style="display:block;width:min(100%,220px);margin:0 auto 14px"><h2>${AV[s]} ha volado</h2>${S.modo=='v'?`<p style="margin-top:12px">Dicta este código para que los demás lo anoten en su móvil:</p><p class="pin">${M.pin[s]}</p>`:''}<p style="margin-top:12px">Devuelve el pago al saco. ${quedan}</p><button data-cerrar>Entendido</button>`);else if(S.modo=='v')abre(`<h2>Último vuelo</h2><p style="margin-top:12px">Dicta este código para que los demás vean el final:</p><p class="pin">${M.pin[s]}</p><button data-cerrar>Ver el final</button>`);scrollTo(0,0)},
+ impago(){haz(()=>{yo().ok=[];pasa();tapado=true});abre(`<h2>El piloto no despega</h2><p style="margin-top:12px">Devuelve al saco <b>todas</b> tus fichas. Tu bando ya es público, pero sigues en la granja y podrás volver a intentarlo.</p><button data-cerrar>Entendido</button>`);scrollTo(0,0)},
+ otroVuelo(){abre(`<h2>Ha volado otro jugador</h2><label for="pin">Código de vuelo que te ha dictado</label><input id="pin" inputmode="numeric" maxlength="4" autocomplete="off"><p class="err" id="e2" style="color:#a32a17" role="alert"></p><div class="fila dos"><button class="b" data-cerrar>Cancelar</button><button data-a="anota">Anotar</button></div>`)},
+ anota(){const s=M.pin.indexOf($('pin').value.trim());if(s<0||s==S.yo){$('e2').textContent='Ese código no es de ningún otro jugador. Compruébalo.';return}if(volo(s)){$('e2').textContent='Ese vuelo ya está anotado.';return}
+  $('dA').close();haz(()=>{registra(s);aviso=`${AV[s]} ha volado. Era ${M.rol[s]?'espía':'aliado'}. Tenía que pagar:${pago(s)}${volo(S.yo)?'':'Guarda hasta 3 fichas, las que elijas, y devuelve el resto al saco. Vuelve a marcar las que te sirvan.'}`});scrollTo(0,0)}
+};
+function ajustes(c){crear=c;$('aT').textContent=c?'Crear partida':'Unirse a una partida';$('crear').hidden=!c;$('cod').hidden=c;$('err').textContent='';ver('ajustes');sitios()}
+function sitios(){const c=limpia($('codigo').value),n=crear?+$('n').value:valido(c)?+c.slice(-1):8,v=$('asiento').value;$('asiento').innerHTML=[...Array(n)].map((_,i)=>`<option value="${i}">${i+1}: ${AV[i]}</option>`).join('');if(v&&+v<n)$('asiento').value=v;$('sitio').hidden=crear&&$('modo').value=='u'}
+$('nueva').onclick=()=>ajustes(true);$('unir').onclick=()=>ajustes(false);$('volver').onclick=()=>ver('inicio');
+$('n').onchange=$('modo').onchange=$('codigo').oninput=sitios;
+$('seguir').onclick=()=>{S=S||lee();if(S)entra()};
+$('empezar').onclick=()=>{let code,modo='v';
+ if(crear){const P=['LUNA','GRANJA','RADIO','NORTE','HELICE','PISTA','FAROL','CAMPO'];code=P[Math.floor(Math.random()*P.length)]+(100+Math.floor(Math.random()*900))+$('n').value;modo=$('modo').value}
+ else{code=limpia($('codigo').value);if(!valido(code)){$('err').textContent='El código tiene una palabra y cuatro cifras, como LUNA-482-6.';return}}
+ const n=+code.slice(-1),me=modo=='u'?0:+$('asiento').value;if(me>=n){$('err').textContent=`Esta partida es de ${n} jugadores.`;return}
+ S={code,modo,yo:me,vuelos:[],P:{}};for(let i=0;i<n;i++)if(modo=='u'||i==me)S.P[i]=nuevoP();hist=[];guarda();entra()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('cerrar'in b.dataset){b.closest('dialog').close();return}if(b.classList.contains('verReglas')){$('dR').showModal();return}const a=b.dataset.a;if(a)A[a](b.dataset.i===undefined?undefined:+b.dataset.i)});
+$('tok').innerHTML=T.map((t,i)=>`<div>${ico(i)}<span><b>${t[0]}</b><br>${t[1]}</span></div>`).join('');
+$('mazo').innerHTML=Object.entries(C).map(([k,c])=>`<div class="mz"><img src="img/${k}.webp" alt="" loading="lazy"><div><dt>${c[0]} (${c[1]})</dt><dd>${c[2]}</dd></div></div>`).join('');
+$('tab').innerHTML=[4,5,6,7,8].map(n=>`<tr><td>${n}</td><td>${ESP[n]}</td><td>${META[n]} de ${n-ESP[n]}</td></tr>`).join('');
+$('seguir').hidden=!lee();
+window.claude?.hot?.snapshot?.(()=>({c:$('codigo').value,a:$('ajustes').hidden?0:crear?1:2,j:!$('juego').hidden}));
+const vuelve=d=>{if(d?.j&&(S=lee()))entra();else if(d?.a){$('codigo').value=d.c;ajustes(d.a==1)}};
+window.claude?.hot?.ready?window.claude.hot.ready(vuelve):vuelve(window.claude?.hot?.data);
+}
+</script></body></html>
