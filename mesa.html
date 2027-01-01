@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><title>La mesa del último vuelo</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=League+Gothic&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="comun.css?v=2">
+<link rel="stylesheet" href="comun.css?v=4">
 <style>
 body{background:#0f323a url(img/campo.webp) center bottom/cover no-repeat fixed}
 #m{min-height:100%;display:grid;grid-template-rows:auto 1fr;background:linear-gradient(90deg,#0f323af2 30%,#0f323ab8 70%,#0f323ad9)}
@@ -11,7 +11,7 @@ body{background:#0f323a url(img/campo.webp) center bottom/cover no-repeat fixed}
 .foco{align-self:center;display:grid;gap:18px;justify-items:start;max-width:860px}
 .foco h1{font-size:clamp(54px,7.4vw,112px);line-height:.98}.foco p{font-size:clamp(19px,1.9vw,26px);line-height:1.35;margin:0;max-width:34em}
 .foco button{font-size:21px;min-height:58px;padding:12px 28px}.bts{display:flex;gap:14px;flex-wrap:wrap}
-.jug{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center;width:100%}.jug img{width:100%;aspect-ratio:.8;object-fit:cover;border-radius:12px;border:7px solid var(--papel);display:block}.jug img.sello{aspect-ratio:1;border:0;border-radius:4px}.jug>div{display:grid;gap:14px}.jug h1{font-size:clamp(48px,6vw,92px)}
+.jug{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center;width:100%}.jug>img{width:100%;aspect-ratio:.8;object-fit:cover;border-radius:12px;border:7px solid var(--papel);display:block}.jug>img[src*=interferencia]{object-position:24% 50%}.jug>img.sello{aspect-ratio:1;border:0;border-radius:4px}.jug>div{display:grid;gap:14px}.jug h1{font-size:clamp(48px,6vw,92px)}
 .cu{font:400 clamp(110px,15vw,200px)/.85 var(--rot);color:#ff6a50}
 .lado{display:grid;gap:16px;align-self:center}
 .luna{width:118px;height:118px;justify-self:end;display:block}
@@ -20,16 +20,16 @@ body{background:#0f323a url(img/campo.webp) center bottom/cover no-repeat fixed}
 .gente{list-style:none;margin:0;padding:0}.gente img{width:42px;height:42px;border-radius:50%;display:block}.gente li{display:grid;grid-template-columns:14px 42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;border-radius:6px;line-height:1.2}.gente li.t{background:var(--luna);color:var(--tinta)}
 .gente i{width:12px;height:12px;border-radius:50%;background:#8fd07a}.gente i.off{background:none;box-shadow:inset 0 0 0 3px var(--rojo)}.gente li:nth-last-child(n+7),.gente li:nth-last-child(n+7)~li{padding-block:3px}.gente small{font-size:15px;opacity:.85}.gente button{min-height:44px;padding:4px 12px}
 .sala{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;width:100%}.qr{background:#fff;padding:14px;border-radius:8px;width:clamp(200px,22vw,290px)}.qr svg{display:block;width:100%;height:auto}.cod{font:400 clamp(90px,12vw,170px)/.9 var(--rot);letter-spacing:.06em}
-.foco .pago{gap:18px}.foco .pago span{font-size:17px}.foco .pago svg{width:clamp(54px,6vw,84px);height:auto}
+.foco .pago{gap:18px}.foco .pago span{font-size:17px}.foco .pago .fi{width:clamp(54px,6vw,84px);height:auto}
 .avion{position:fixed;left:0;top:14vh;width:300px;z-index:5;pointer-events:none;animation:vuela 6s ease-in both}@keyframes vuela{from{transform:translate(-320px,38vh) rotate(0)}30%{transform:translate(18vw,32vh) rotate(-4deg)}to{transform:translate(110vw,-24vh) rotate(-12deg)}}
 .fin{display:grid;grid-template-columns:minmax(0,34vh) minmax(0,1fr);gap:36px;align-items:center;width:100%}.fin img{width:100%;border-radius:10px;height:64vh;object-fit:cover;object-position:50% 80%}
 .pend{background:var(--rojo);padding:14px;border-radius:6px}
-@media(max-width:860px){.cuerpo{grid-template-columns:minmax(0,1fr)}.sala,.jug,.fin{grid-template-columns:minmax(0,1fr)}.jug img{aspect-ratio:1.6}.luna{display:none}}
+@media(max-width:860px){.cuerpo{grid-template-columns:minmax(0,1fr)}.sala,.jug,.fin{grid-template-columns:minmax(0,1fr)}.jug>img{aspect-ratio:1.6}.luna{display:none}}
 </style></head><body>
 <p class="corte" id="corte" hidden>Sin conexión. Reintentando…</p>
 <div id="m"></div><dialog id="dA"></dialog>
 <script src="lib/qrcode.js"></script>
-<script>if(!location.search.includes("demo"))document.write(["app","auth","database"].map(x=>`<script src="lib/firebase-${x}-compat.js"><\/script>`).join(""))</script><script src="config.js?v=2"></script><script src="motor.js?v=2"></script><script src="red.js?v=2"></script>
+<script>if(!location.search.includes("demo"))document.write(["app","auth","database"].map(x=>`<script src="lib/firebase-${x}-compat.js"><\/script>`).join(""))</script><script src="config.js?v=4"></script><script src="motor.js?v=4"></script><script src="red.js?v=4"></script>
 <script>
 {
 const $=i=>document.getElementById(i);let G=null,J={},hist=[],reloj=0,son=false,ctx=null,err='',visto='';
@@ -67,12 +67,12 @@ function foco(){
  if(p=='anuncio')return conSello(t,`<h1>${solo(t)} acepta la oferta</h1><div class="cu" id="cu"></div><p>Quien tenga Niebla puede impedir el vuelo desde su móvil.</p>`);
  if(p=='pago')return conSello(t,`<h1>${solo(t)} es ${G.rol[t]?'espía':'aliado'}</h1><p>Pon el pago en la mesa. El piloto pedía:</p>${pagoHTML(G.of[t].p)}<div class="bts"><button data-a="pagado">Está todo: despega</button><button class="b" data-a="impago">Falta alguna ficha</button></div>`);
  if(p=='vuelo')return conSello(t,`<h1>${solo(t)} ha volado</h1><p>Era ${G.rol[t]?'espía':'aliado'}. El pago vuelve al saco. Pasa un mes hasta la próxima luna llena: quienes siguen en la granja guardan hasta 3 fichas, las que elijan, y devuelven el resto.</p><button data-a="listos">Hecho: siguiente turno</button>`);
- if(k?.c&&p!='trueque'){const x=k.c=='niebla'?'No despega. Conserva sus fichas y podrá intentarlo en su próximo turno.':k.c=='trueque'?(k.r=='si'?`${solo(k.q)} acepta. Cambiad las fichas.`:`${solo(k.q)} lo rechaza. Se acaba el turno de ${solo(k.s)}.`):desdeLondres(k.c,k.l);
-  return carta(k.c,k.c=='niebla'?`${solo(k.s)} impide el vuelo de ${solo(k.q)}`:`${solo(k.s)} juega${k.q!=null?' sobre '+solo(k.q):''}`,x)+(p=='inicio'?`<p>Siguiente turno: <b>${solo(t)}</b>.</p>`:'')}
+ if(k?.c&&p!='trueque'){const x=k.c=='interferencia'?'En Londres solo se oye ruido. No puede hacer nada hasta su próximo turno, ni siquiera jugar Niebla.':k.c=='niebla'?'No despega. Conserva sus fichas y podrá intentarlo en su próximo turno.':k.c=='trueque'?(k.r=='si'?`${solo(k.q)} acepta. Cambiad las fichas.`:`${solo(k.q)} lo rechaza. Se acaba el turno de ${solo(k.s)}.`):desdeLondres(k.c,k.l);
+  return carta(k.c,k.c=='interferencia'?`${solo(k.s)} pierde el contacto`:k.c=='niebla'?`${solo(k.s)} impide el vuelo de ${solo(k.q)}`:`${solo(k.s)} juega${k.q!=null?' sobre '+solo(k.q):''}`,x)+(p=='inicio'?`<p>Siguiente turno: <b>${solo(t)}</b>.</p>`:'')}
  if(p=='inicio')return(k?.impago!=null?`<p class="pend">${solo(k.impago)} no tenía el pago. Devuelve todas sus fichas al saco y sigue en la granja.</p>`:'')+conSello(t,`<p>Turno de</p><h1>${solo(t)}</h1><p>${esc(G.nom[t])}, empieza el turno en tu móvil.</p>`);
  return conSello(t,`<p>Turno de</p><h1>${solo(t)}</h1><p>${ha?'Actúa desde Londres: puede jugar una carta sobre quienes siguen en la granja.':'Saca una ficha del saco, ocho como máximo. Puede jugar una carta y, si reúne el precio, aceptar la oferta.'}</p>`)}
 function lista(){const s=G.fase=='sala',n=G.uids.length;
- return`<ol class="gente">${G.uids.map((u,i)=>`<li class="${!s&&G.fase=='juego'&&i==G.turno?'t':''}"><i class="${J[u]?.on?'':'off'}" title="${J[u]?.on?'Conectado':'Sin conexión'}"></i><img src="img/ave${i}.webp" alt=""><span><b>${i+1}. ${AV[i]}</b> ${esc(G.nom[i])}${s?'':`<br><small>${G.fase=='fin'?(G.rol[i]?'Espía':'Aliado')+(G.vuelos.includes(i)?', voló':', en tierra'):(G.vuelos.includes(i)?'En Londres':'En la granja')+(G.vuelos.includes(i)||G.publico.includes(i)?`, ${G.rol[i]?'espía':'aliado'}`:'')+`, ${G.mano[i].length} ${G.mano[i].length==1?'carta':'cartas'}`}${J[u]?.on?'':', sin conexión'}</small>`}</span>${s?`<span style="display:flex;gap:6px"><button class="b" data-a="sube" data-i="${i}" ${i?'':'disabled'} aria-label="Subir a ${AV[i]}">↑</button><button class="b" data-a="echa" data-i="${i}" aria-label="Quitar a ${AV[i]}">×</button></span>`:'<span></span>'}</li>`).join('')||'<li><span></span><span></span><span>Todavía no ha entrado nadie.</span></li>'}</ol>`}
+ return`<ol class="gente">${G.uids.map((u,i)=>`<li class="${!s&&G.fase=='juego'&&i==G.turno?'t':''}"><i class="${J[u]?.on?'':'off'}" title="${J[u]?.on?'Conectado':'Sin conexión'}"></i><img src="img/ave${i}.webp" alt=""><span><b>${i+1}. ${AV[i]}</b> ${esc(G.nom[i])}${s?'':`<br><small>${G.fase=='fin'?(G.rol[i]?'Espía':'Aliado')+(G.vuelos.includes(i)?', voló':', en tierra'):(G.vuelos.includes(i)?'En Londres':'En la granja')+(G.vuelos.includes(i)||G.publico.includes(i)?`, ${G.rol[i]?'espía':'aliado'}`:'')+(G.mudo?.includes(i)?', sin contacto':'')+`, ${G.mano[i].length} ${G.mano[i].length==1?'carta':'cartas'}`}${J[u]?.on?'':', sin conexión'}</small>`}</span>${s?`<span style="display:flex;gap:6px"><button class="b" data-a="sube" data-i="${i}" ${i?'':'disabled'} aria-label="Subir a ${AV[i]}">↑</button><button class="b" data-a="echa" data-i="${i}" aria-label="Quitar a ${AV[i]}">×</button></span>`:'<span></span>'}</li>`).join('')||'<li><span></span><span></span><span>Todavía no ha entrado nadie.</span></li>'}</ol>`}
 for(let i=0;i<8;i++)new Image().src=`img/sello${i}.webp`;
 function pinta(){
  const pe=G.fase=='sala'?[]:Object.keys(J).filter(u=>J[u].on&&!G.uids.includes(u)),n=G.uids.length;

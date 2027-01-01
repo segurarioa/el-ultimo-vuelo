@@ -15,7 +15,7 @@ button:disabled{opacity:.45;cursor:default}
 label{display:block;font-weight:600;margin:14px 0 6px}
 input,select{width:100%;min-height:50px;padding:8px 12px;border:0;border-radius:6px;background:var(--papel);color:var(--tinta);font-size:18px}
 .err{color:#ffc2b5;font-weight:600;min-height:1.5em}
-.pago{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.pago span{display:grid;justify-items:center;font-size:13px;font-weight:600;gap:3px}.pago svg{width:36px;height:36px}
+.pago{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.pago span{display:grid;justify-items:center;font-size:13px;font-weight:600;gap:3px}.pago .fi{width:46px;height:auto}
 .corte{position:fixed;inset:0 0 auto;z-index:20;background:var(--rojo);color:#fff;font-weight:700;text-align:center;padding:8px}
 dialog{width:min(620px,100%);max-width:100%;max-height:100%;border:0;padding:22px 18px 30px;background:var(--papel);color:var(--tinta)}dialog::backdrop{background:#0c282fdd}
 dialog input,dialog select{background:#fff}
