@@ -1,5 +1,5 @@
 // Datos y reglas del juego. Sin pantalla y sin red: lo usan la mesa, los móviles y las pruebas.
-const T=[['Combustible','roja','#c9412f','M13 9h11l4 5v18H12V10zM16 16l8 11M24 16l-8 11'],['Tabaco','marrón','#8a5630','M10 15h20v16H10zM14 15V8M20 15V6M26 15V9'],['Medicinas','blanca','#f7f7f0','M20 10v20M10 20h20'],['Comida','verde','#4f7f35','M9 23q0-11 11-11t11 11v5H9zM15 15l3 6M22 14l2 7'],['Dinero','azul','#2f73a8','M8 13h24v14H8zM20 17a3 3 0 1 0 .1 0'],['Joyas','morada','#7d50b0','M13 11h14l5 7-12 13L8 18zM8 18h24M20 31l-5-13 5-7 5 7z']];
+const T=[['Combustible','roja','#c9412f','M13 9h11l4 5v18H12V10zM16 16l8 11M24 16l-8 11'],['Tabaco','naranja','#ee8a1c','M10 15h20v16H10zM14 15V8M20 15V6M26 15V9'],['Medicinas','blanca','#f7f7f0','M20 10v20M10 20h20'],['Comida','verde','#4f7f35','M9 23q0-11 11-11t11 11v5H9zM15 15l3 6M22 14l2 7'],['Dinero','azul','#2f73a8','M8 13h24v14H8zM20 17a3 3 0 1 0 .1 0'],['Joyas','amarilla','#f5cf2b','M13 11h14l5 7-12 13L8 18zM8 18h24M20 31l-5-13 5-7 5 7z']];
 // nombre, copias, efecto, efecto desde Londres, necesita elegir jugador (en la granja), desde Londres
 const C={
 trueque:['Trueque',7,'Cambia una ficha con otro jugador, si acepta. Cada uno elige la que da. Antes puedes preguntar a quién le interesa, pero solo puedes hacer una oferta y a un único jugador: si la rechaza, se acaba tu turno.','',true],
@@ -16,7 +16,7 @@ const FR=['Y no me cuentes tu vida.','Ni una cosa menos. Ya me juego bastante el
 const UN=['una lata de combustible','un paquete de tabaco','una caja de medicinas','una ración de comida','un fajo de billetes','una joya'],DS=['dos latas de combustible','dos paquetes de tabaco','dos cajas de medicinas','dos raciones de comida','dos fajos de billetes','dos joyas'];
 const SEG_NIEBLA=10;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const ico=i=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="${T[i][2]}" stroke="#13292e" stroke-width="1.5"/><path d="${T[i][3]}" fill="none" stroke="${i==2?'#c9412f':'#fff'}" stroke-width="${i==2?6:2}" stroke-linejoin="round"/></svg>`;
+const ico=i=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="${T[i][2]}" stroke="#13292e" stroke-width="1.5"/><path d="${T[i][3]}" fill="none" stroke="${i==2?'#c9412f':i==1||i==5?'#13292e':'#fff'}" stroke-width="${i==2?6:2}" stroke-linejoin="round"/></svg>`;
 const pagoHTML=of=>`<div class="pago">${of.map(t=>`<span>${ico(t)}${T[t][0]}</span>`).join('')}</div>`;
 const desdeLondres=(c,l)=>l&&C[c][3]||C[c][2];
 const eligeA=(c,l)=>c=='niebla'?false:l||C[c][4];

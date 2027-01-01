@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><title>Historia y reglas</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=League+Gothic&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="comun.css">
+<link rel="stylesheet" href="comun.css?v=2">
 <style>body{background:var(--papel);color:var(--tinta);color-scheme:light}main{max-width:680px;margin:auto;padding:22px 18px 50px}h2{margin:28px 0 10px}.cita{font-size:20px;font-weight:600;line-height:1.35}
 .tok{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tok div{display:flex;gap:10px;align-items:center;line-height:1.2}.tok svg{width:38px;flex:none}
 table{width:100%;border-collapse:collapse;font-size:16px}td,th{text-align:left;padding:8px 4px;border-bottom:1px solid #a7b09c}
@@ -35,7 +35,7 @@ dl{margin:0}dt{font-weight:700}dd{margin:0;line-height:1.35}.mz{display:grid;gri
 </ol>
 
 <h2>La mesa</h2><p>El ordenador reparte, marca los turnos y muestra las cartas jugadas. Cuando alguien acepta la oferta del piloto, hay diez segundos para jugar Niebla. Las fichas son físicas: que cada uno saque y devuelva las que tocan lo vigila la mesa.</p>
-</main><script src="motor.js"></script><script>
+</main><script src="motor.js?v=2"></script><script>
 const $=i=>document.getElementById(i);
 $('tok').innerHTML=T.map((t,i)=>`<div>${ico(i)}<span><b>${t[0]}</b><br>${t[1]}</span></div>`).join('');
 $('mazo').innerHTML=Object.entries(C).map(([k,c])=>`<div class="mz"><img src="img/${k}.webp" alt="" loading="lazy"><div><dt>${c[0]} (${c[1]})</dt><dd>${c[2]}</dd></div></div>`).join('');

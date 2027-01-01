@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><title>La mesa del último vuelo</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=League+Gothic&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="comun.css">
+<link rel="stylesheet" href="comun.css?v=2">
 <style>
 body{background:#0f323a url(img/campo.webp) center bottom/cover no-repeat fixed}
 #m{min-height:100%;display:grid;grid-template-rows:auto 1fr;background:linear-gradient(90deg,#0f323af2 30%,#0f323ab8 70%,#0f323ad9)}
@@ -29,7 +29,7 @@ body{background:#0f323a url(img/campo.webp) center bottom/cover no-repeat fixed}
 <p class="corte" id="corte" hidden>Sin conexión. Reintentando…</p>
 <div id="m"></div><dialog id="dA"></dialog>
 <script src="lib/qrcode.js"></script>
-<script>if(!location.search.includes("demo"))document.write(["app","auth","database"].map(x=>`<script src="lib/firebase-${x}-compat.js"><\/script>`).join(""))</script><script src="config.js"></script><script src="motor.js"></script><script src="red.js"></script>
+<script>if(!location.search.includes("demo"))document.write(["app","auth","database"].map(x=>`<script src="lib/firebase-${x}-compat.js"><\/script>`).join(""))</script><script src="config.js?v=2"></script><script src="motor.js?v=2"></script><script src="red.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i);let G=null,J={},hist=[],reloj=0,son=false,ctx=null,err='',visto='';

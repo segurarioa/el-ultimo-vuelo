@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><title>El último vuelo</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=League+Gothic&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="comun.css">
+<link rel="stylesheet" href="comun.css?v=2">
 <style>
 .portada{position:relative;min-height:100%;background:#1c4154;display:flex;flex-direction:column;overflow:hidden}
 .portada .w{position:relative;z-index:1;width:100%;margin:0 auto;padding-top:26px}
@@ -41,7 +41,7 @@
 <main id="juego" hidden></main>
 <div id="aviso"></div>
 <dialog id="dR"><button data-cerrar>Cerrar</button></dialog><dialog id="dA"></dialog>
-<script>if(!location.search.includes("demo"))document.write(["app","auth","database"].map(x=>`<script src="lib/firebase-${x}-compat.js"><\/script>`).join(""))</script><script src="config.js"></script><script src="motor.js"></script><script src="red.js"></script>
+<script>if(!location.search.includes("demo"))document.write(["app","auth","database"].map(x=>`<script src="lib/firebase-${x}-compat.js"><\/script>`).join(""))</script><script src="config.js?v=2"></script><script src="motor.js?v=2"></script><script src="red.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search);

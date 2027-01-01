@@ -8,8 +8,12 @@ Un ordenador dirige la partida y cada jugador usa su móvil. Las fichas siguen s
 | `mesa.html` | La pantalla del ordenador |
 | `demo.html` | Mesa y móviles en una sola pantalla, sin Firebase |
 | `sinconexion.html` | La versión anterior, sin servidor |
-| `config.js` | **El único archivo que tienes que editar** |
+| `config.js` | Conexión con tu Firebase. **Ya está configurado: no lo toques** |
 | `reglas-firebase.json` | Reglas de seguridad que se pegan en Firebase |
+
+**Este paquete ya está conectado al proyecto `el-ultimo-vuelo`.** Para actualizar la web, sube todo el contenido a tu repositorio (paso 5). Los pasos 1 a 4 solo hacen falta si empiezas con otro proyecto.
+
+Fichas, 12 de cada: combustible rojo, tabaco naranja, medicinas blanco, comida verde, dinero azul y joyas amarillo.
 
 Los nombres de los menús de Firebase pueden cambiar un poco.
 
